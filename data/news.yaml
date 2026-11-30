@@ -26,6 +26,9 @@
 
 news:
 
+  - date: "[Nov. 2026]"
+    content: "Our technical report [LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model](https://huggingface.co/papers/2611.37375) is now available!"
+
   - date: "[Oct. 2026]"
     content: "Our new survey [Work Agents: Systems, Capabilities, and Optimization](https://arxiv.org/abs/2610.35845) is released as a **preprint**!"
 
