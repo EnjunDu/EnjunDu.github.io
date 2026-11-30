@@ -187,7 +187,7 @@
   {{ range .Pages.ByDate.Reverse }}
   {{ $tags := slice }}
   {{ with .Params.tags }}{{ range . }}{{ $tags = $tags | append (. | urlize) }}{{ end }}{{ end }}
-  <a href="{{ .RelPermalink }}" class="blog-card" data-tags="{{ delimit $tags "," }}">
+  <a href="{{ .Params.external_link | default .RelPermalink }}" class="blog-card" data-tags="{{ delimit $tags "," }}">
     {{/* Featured image */}}
     {{ $img := .Resources.GetMatch "featured*" }}
     {{ if $img }}
