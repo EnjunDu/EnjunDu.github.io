@@ -347,7 +347,7 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem 0.65rem;
   margin-top: 0.55rem;
 }
 
@@ -372,41 +372,27 @@ button:focus-visible {
 .hb-pub-presentation {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.65rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: #9a3412;
-  color: white;
-  font-size: 0.78rem;
-  font-weight: 750;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+  gap: 0.65rem;
+  color: rgb(var(--color-primary-800));
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
   white-space: nowrap;
 }
 
-.hb-pub-presentation[data-format="spotlight"] {
-  background: #5b21b6;
+.hb-pub-presentation::before {
+  content: "";
+  width: 1px;
+  height: 0.85em;
+  background: rgb(var(--color-primary-300));
 }
 
 .dark .hb-pub-presentation {
-  background: #fed7aa;
-  color: #7c2d12;
+  color: rgb(var(--color-primary-200));
 }
 
-.dark .hb-pub-presentation[data-format="spotlight"] {
-  background: #ddd6fe;
-  color: #4c1d95;
-}
-
-.hb-pub-presentation svg {
-  width: 1em;
-  height: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.dark .hb-pub-presentation::before {
+  background: rgb(var(--color-primary-700));
 }
 
 @media (max-width: 640px) {

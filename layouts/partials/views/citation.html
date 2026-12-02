@@ -45,14 +45,7 @@
     <div class="hb-pub-card-badges">
       <span class="hb-pub-card-badge">{{ . | markdownify | plainify }}</span>
       {{ with $item.Params.presentation }}
-      <span class="hb-pub-presentation" data-format="{{ . | lower }}">
-        {{ if eq . "Oral" }}
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
-        {{ else if eq . "Spotlight" }}
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 2.7 6.8L22 12l-7.3 3.2L12 22l-2.7-6.8L2 12l7.3-3.2Z"/></svg>
-        {{ end }}
-        {{ . }}
-      </span>
+      <span class="hb-pub-presentation">{{ . }}</span>
       {{ end }}
     </div>
     {{ end }}
