@@ -12,7 +12,7 @@
   - Papers where Enjun is neither first nor corresponding belong under "Show more".
   - Only user-approved exceptions may be featured; RED-GNN is currently such an exception.
 */}}
-{{ $pubs := where site.RegularPages "Section" "publication" }}
+{{ $pubs := (site.GetPage "publication").RegularPagesRecursive }}
 {{ $featured := where $pubs "Params.featured" "==" true }}
 {{ $rest := where $pubs "Params.featured" "!=" true }}
 {{ $featured_main := where $featured "Params.homepage_featured_last" "!=" true }}
