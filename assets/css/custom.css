@@ -343,10 +343,17 @@ button:focus-visible {
   margin-top: 0.5rem;
 }
 
+.hb-pub-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
 .hb-pub-card-badge {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.55rem;
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -360,6 +367,46 @@ button:focus-visible {
   background: rgb(var(--color-primary-900) / 0.4);
   color: rgb(var(--color-primary-300));
   border-color: rgb(var(--color-primary-700) / 0.6);
+}
+
+.hb-pub-presentation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #9a3412;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hb-pub-presentation[data-format="spotlight"] {
+  background: #5b21b6;
+}
+
+.dark .hb-pub-presentation {
+  background: #fed7aa;
+  color: #7c2d12;
+}
+
+.dark .hb-pub-presentation[data-format="spotlight"] {
+  background: #ddd6fe;
+  color: #4c1d95;
+}
+
+.hb-pub-presentation svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (max-width: 640px) {
