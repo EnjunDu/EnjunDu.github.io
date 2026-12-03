@@ -33,20 +33,18 @@
       {{ partial "page_metadata_authors" $item }}
     </p>
 
+    {{/* Venue and presentation form one citation line, separate from resource links. */}}
+    {{ with $item.Params.publication_short | default $item.Params.publication }}
+    <p class="hb-pub-card-venue">
+      {{ . | markdownify | plainify }}{{ with $item.Params.presentation }}
+      <span class="hb-pub-presentation">(<strong>{{ . }}</strong>)</span>{{ end }}
+    </p>
+    {{ end }}
+
     {{/* Action links */}}
     {{ if $has_attachments }}
     <div class="hb-pub-card-links">
       {{ partial "page_links" (dict "page" $item "is_list" 1) }}
-    </div>
-    {{ end }}
-
-    {{/* Keep the conference/track separate from an explicitly recorded presentation format. */}}
-    {{ with $item.Params.publication_short | default $item.Params.publication }}
-    <div class="hb-pub-card-badges">
-      <span class="hb-pub-card-badge">{{ . | markdownify | plainify }}</span>
-      {{ with $item.Params.presentation }}
-      <span class="hb-pub-presentation">{{ . }}</span>
-      {{ end }}
     </div>
     {{ end }}
 
