@@ -23,10 +23,6 @@
   {{/* -- Metadata -- */}}
   <div class="hb-pub-card-meta">
 
-    {{ with $item.Params.presentation }}
-    <p class="hb-pub-presentation">{{ . }}</p>
-    {{ end }}
-
     {{/* Title */}}
     <h3 class="hb-pub-card-title">
       <a href="{{ $item_link }}"{{ if $item_is_external }} target="_blank" rel="noopener"{{ end }}>{{ $item.Title }}</a>
@@ -37,15 +33,18 @@
       {{ partial "page_metadata_authors" $item }}
     </p>
 
-    {{/* Venue stays with the citation metadata. */}}
-    {{ with $item.Params.publication_short | default $item.Params.publication }}
-    <p class="hb-pub-card-venue">{{ . | markdownify | plainify }}</p>
-    {{ end }}
-
     {{/* Action links */}}
     {{ if $has_attachments }}
     <div class="hb-pub-card-links">
       {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+    </div>
+    {{ end }}
+
+    {{/* Display venue and presentation together while keeping their metadata separate. */}}
+    {{ with $item.Params.publication_short | default $item.Params.publication }}
+    {{ $venue := . | markdownify | plainify }}
+    <div>
+      <span class="hb-pub-card-badge">{{ $venue }}{{ with $item.Params.presentation }} {{ . }}{{ end }}</span>
     </div>
     {{ end }}
 
