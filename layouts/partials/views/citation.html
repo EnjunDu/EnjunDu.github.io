@@ -23,6 +23,10 @@
   {{/* -- Metadata -- */}}
   <div class="hb-pub-card-meta">
 
+    {{ with $item.Params.presentation }}
+    <p class="hb-pub-presentation">{{ . }}</p>
+    {{ end }}
+
     {{/* Title */}}
     <h3 class="hb-pub-card-title">
       <a href="{{ $item_link }}"{{ if $item_is_external }} target="_blank" rel="noopener"{{ end }}>{{ $item.Title }}</a>
@@ -33,12 +37,9 @@
       {{ partial "page_metadata_authors" $item }}
     </p>
 
-    {{/* Venue and presentation form one citation line, separate from resource links. */}}
+    {{/* Venue stays with the citation metadata. */}}
     {{ with $item.Params.publication_short | default $item.Params.publication }}
-    <p class="hb-pub-card-venue">
-      {{ . | markdownify | plainify }}{{ with $item.Params.presentation }}
-      <span class="hb-pub-presentation">(<strong>{{ . }}</strong>)</span>{{ end }}
-    </p>
+    <p class="hb-pub-card-venue">{{ . | markdownify | plainify }}</p>
     {{ end }}
 
     {{/* Action links */}}
