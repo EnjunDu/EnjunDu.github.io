@@ -402,6 +402,14 @@ button:focus-visible {
   background: rgb(var(--color-primary-400));
 }
 
+.hb-pub-card-presentation {
+  color: #6b3fa0;
+}
+
+.dark .hb-pub-card-presentation {
+  color: #d4b7f3;
+}
+
 @media (max-width: 640px) {
   .hb-pub-card {
     flex-direction: column;

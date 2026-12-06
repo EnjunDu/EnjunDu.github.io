@@ -44,7 +44,7 @@
     {{ with $item.Params.publication_short | default $item.Params.publication }}
     {{ $venue := . | markdownify | plainify }}
     <div>
-      <span class="hb-pub-card-badge">{{ $venue }}{{ with $item.Params.presentation }} {{ . }}{{ end }}</span>
+      <span class="hb-pub-card-badge"><span>{{ $venue }}{{ with $item.Params.presentation }} <span class="hb-pub-card-presentation">{{ . }}</span>{{ end }}</span></span>
     </div>
     {{ end }}
 
