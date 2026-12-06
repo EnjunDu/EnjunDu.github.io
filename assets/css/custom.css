@@ -343,23 +343,63 @@ button:focus-visible {
   margin-top: 0.5rem;
 }
 
-.hb-pub-card-badge {
+/* Shared green pill for publication venues, experience roles, and degrees. */
+.hb-pub-card-badge,
+.blox-resume-experience ol.relative > li > h3 + span.block {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.55rem;
-  padding: 0.2rem 0.7rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.38rem 0.72rem;
+  border: 1px solid rgb(var(--color-primary-200));
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
   background: rgb(var(--color-primary-50));
   color: rgb(var(--color-primary-700));
-  border: 1px solid rgb(var(--color-primary-200));
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
-.dark .hb-pub-card-badge {
-  background: rgb(var(--color-primary-900) / 0.4);
+.hb-pub-card-badge {
+  margin-top: 0.55rem;
+}
+
+.blox-resume-experience ol.relative > li > h3 + span.block {
+  display: inline-flex !important;
+  margin-bottom: 0.75rem !important;
+  color: rgb(var(--color-primary-700)) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.hb-pub-card-badge::before,
+.blox-resume-experience ol.relative > li > h3 + span.block::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.5rem;
+  border-radius: 999px;
+  background: rgb(var(--color-primary-500));
+}
+
+.dark .hb-pub-card-badge,
+.dark .blox-resume-experience ol.relative > li > h3 + span.block {
+  border-color: rgb(var(--color-primary-700) / 0.7);
+  background: rgb(var(--color-primary-900) / 0.45);
   color: rgb(var(--color-primary-300));
-  border-color: rgb(var(--color-primary-700) / 0.6);
+  box-shadow: none;
+}
+
+.dark .blox-resume-experience ol.relative > li > h3 + span.block {
+  color: rgb(var(--color-primary-300)) !important;
+}
+
+.dark .hb-pub-card-badge::before,
+.dark .blox-resume-experience ol.relative > li > h3 + span.block::before {
+  background: rgb(var(--color-primary-400));
 }
 
 @media (max-width: 640px) {
