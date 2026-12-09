@@ -6,8 +6,9 @@ I use [Hugo Academic CV Theme](https://github.com/HugoBlox/theme-academic-cv) as
 
 `/blog/working_agents/` is publicly accessible without a password. Its standalone
 HTML, styles, scripts, fonts, and figures live in `static/blog/working_agents/`.
-The final manuscript is `work-agents.pdf`; every paper link on the page points
-to this file. Keep its bytes identical to the approved manuscript when updating it.
+The [manuscript is on arXiv](https://arxiv.org/abs/2610.35845); do not host another
+copy on the site. Links to specific PDF pages use the versioned arXiv URL so
+their page numbers do not change if the paper is revised.
 
 Push changes to `main` to publish through the existing GitHub Pages workflow.
 The figure viewer, work-form tabs, and resource filters run directly on the public
